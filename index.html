@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Entong Store" />
+
+    <!-- Cache-Control Headers to Prevent Stale HTML in Mobile/Desktop Browsers -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <title>Entong Store — Pusat Layanan Top Up & Joki Game Terpercaya</title>
+
+    <script>
+      // 🚀 ZERO-BLANK-SCREEN AGGRESSIVE AUTO-PURGE & CHUNK AUTO-RELOAD
+      (function() {
+        // 1. Immediate Service Worker & Cache Storage Purge
+        try {
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(registrations) {
+              for (var i = 0; i < registrations.length; i++) {
+                registrations[i].unregister();
+              }
+            }).catch(function() {});
+          }
+          if ('caches' in window) {
+            caches.keys().then(function(names) {
+              for (var i = 0; i < names.length; i++) {
+                caches.delete(names[i]);
+              }
+            }).catch(function() {});
+          }
+        } catch (e) {}
+
+        // 2. Early Root Auto-Recovery on ChunkLoadError / Stale Bundle Hash
+        function handleChunkFailure(err) {
+          try {
+            var msg = (err && (err.message || (err.reason && err.reason.message) || err.reason) || '').toString();
+            var isChunkError = (
+              /Failed to fetch dynamically imported module/i.test(msg) ||
+              /Loading chunk .* failed/i.test(msg) ||
+              /ChunkLoadError/i.test(msg) ||
+              /Importing a module script failed/i.test(msg) ||
+              /error loading dynamically imported module/i.test(msg) ||
+              /Unable to preload CSS/i.test(msg) ||
+              /dynamically imported module/i.test(msg)
+            );
+
+            if (isChunkError) {
+              var reloaded = sessionStorage.getItem('chunk_failed_reloaded') || sessionStorage.getItem('chunk_reload');
+              var now = Date.now();
+              var lastReloadTime = Number(reloaded || '0');
+              if (!reloaded || (now - lastReloadTime > 10000)) {
+                sessionStorage.setItem('chunk_failed_reloaded', now.toString());
+                sessionStorage.setItem('chunk_reload', now.toString());
+                if ('caches' in window) {
+                  caches.keys().then(function(keys) {
+                    return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+                  }).finally(function() {
+                    window.location.reload(true);
+                  });
+                } else {
+                  window.location.reload(true);
+                }
+              }
+            }
+          } catch (e) {}
+        }
+
+        window.addEventListener('error', handleChunkFailure);
+        window.addEventListener('unhandledrejection', handleChunkFailure);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
